@@ -490,10 +490,281 @@ print(extraer_dominio("  Sofia@Empresa.COM  "))`,
   {
     id: 'mod-3',
     number: 3,
-    title: 'Ciclos e iteración efectiva',
-    summary: 'Recorridos con for, while, acumuladores, enumerate y control con break/continue.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Condicionales y lógica',
+    summary: 'Domina decisiones con if / elif / else, operadores lógicos (and, or, not) y valores truthy y falsy.',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod3-predict',
+        section: 'basic',
+        moduleId: 'mod-3',
+        code: '3.1',
+        title: 'Valores truthy, falsy y lógica con not/and',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Evaluación truthy/falsy con "", 0, [] y operadores not y and',
+        microExplanation:
+          'En Python, valores vacíos o cero como "", 0 y [] son falsy (se evalúan como False), mientras que un texto no vacío como "Ana" es truthy. El operador not invierte el valor lógico y and devuelve True solo si ambos lados son verdaderos.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola (respetando mayúsculas en True/False y el separador "|"). Luego pulsa «Evaluar Tests» para verificar tu predicción con Python real.',
+        rules: [
+          'Recuerda que "", 0 y [] son falsy; cualquier cadena con al menos un carácter es truthy.',
+          'Evalúa primero cada not y bool(...) antes de combinar con and.',
+          'Escribe exactamente los tres booleanos separados por "|" sin espacios extra.',
+        ],
+        starterCode: `texto = ""
+saldo = 0
+carrito = []
+usuario = "Ana"
+
+r1 = not texto and bool(usuario)
+r2 = not carrito and not saldo
+r3 = bool(saldo) and bool(usuario)
+
+print(f"{r1}|{r2}|{r3}")`,
+        expectedStdout: 'True|True|False',
+        tests: [
+          {
+            id: 'mod3-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod3-predict-t2',
+            name: 'Negación de falsy y evaluación de truthy (r1 y r2)',
+            description: 'Las dos primeras secciones reflejan not "" and bool("Ana") y not [] and not 0.',
+            actualExpr: '"|".join(__prediction__.strip().split("|")[:2])',
+            expectedExpr: '"|".join(__actual_stdout__.strip().split("|")[:2])',
+          },
+          {
+            id: 'mod3-predict-t3',
+            name: 'Cortocircuito con 0 falsy (r3)',
+            description: 'La tercera sección refleja bool(0) and bool("Ana") -> False.',
+            actualExpr: '__prediction__.strip().split("|")[-1] if "|" in __prediction__ else ""',
+            expectedExpr: '__actual_stdout__.strip().split("|")[-1]',
+          },
+        ],
+      },
+      {
+        id: 'mod3-debug',
+        section: 'basic',
+        moduleId: 'mod-3',
+        code: '3.2',
+        title: 'Calificación atrapada en el primer elif',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Orden descendente en cadenas if / elif / else',
+        microExplanation:
+          'Una cadena if / elif / else ejecuta únicamente el primer bloque cuya condición sea verdadera y descarta los demás. Si evalúas >= 60 antes que >= 90, un puntaje de 95 entrará en la primera rama y nunca llegará a "Excelente".',
+        statement:
+          'La función calificar_puntaje(puntaje) debe clasificar notas en "Excelente" (>= 90), "Bueno" (>= 75), "Suficiente" (>= 60) y "Reprobado" (< 60). Corrige el orden de las condiciones para que un 95 reciba la nota correcta.',
+        rules: [
+          'puntaje >= 90 devuelve "Excelente".',
+          'puntaje >= 75 (y menor a 90) devuelve "Bueno".',
+          'puntaje >= 60 (y menor a 75) devuelve "Suficiente"; cualquier valor menor devuelve "Reprobado".',
+        ],
+        starterCode: `def calificar_puntaje(puntaje):
+    if puntaje >= 60:
+        return "Suficiente"
+    elif puntaje >= 75:
+        return "Bueno"
+    elif puntaje >= 90:
+        return "Excelente"
+    else:
+        return "Reprobado"
+
+
+print(calificar_puntaje(95))`,
+        tests: [
+          {
+            id: 'mod3-debug-t1',
+            name: 'Puntaje sobresaliente (95)',
+            description: 'calificar_puntaje(95) debe devolver "Excelente".',
+            actualExpr: 'calificar_puntaje(95)',
+            expectedExpr: '"Excelente"',
+          },
+          {
+            id: 'mod3-debug-t2',
+            name: 'Límite exacto de Bueno (75)',
+            description: 'calificar_puntaje(75) debe devolver "Bueno".',
+            actualExpr: 'calificar_puntaje(75)',
+            expectedExpr: '"Bueno"',
+          },
+          {
+            id: 'mod3-debug-t3',
+            name: 'Límite exacto de Suficiente (60)',
+            description: 'calificar_puntaje(60) debe devolver "Suficiente".',
+            actualExpr: 'calificar_puntaje(60)',
+            expectedExpr: '"Suficiente"',
+          },
+          {
+            id: 'mod3-debug-t4',
+            name: 'Puntaje reprobatorio (45)',
+            description: 'calificar_puntaje(45) debe devolver "Reprobado".',
+            actualExpr: 'calificar_puntaje(45)',
+            expectedExpr: '"Reprobado"',
+          },
+        ],
+      },
+      {
+        id: 'mod3-complete',
+        section: 'basic',
+        moduleId: 'mod-3',
+        code: '3.3',
+        title: 'Elegibilidad para envío gratis',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'Combinación de and, not y or en reglas de negocio',
+        microExplanation:
+          'Los operadores lógicos siguen precedencia: not se evalúa primero, luego and y por último or. Dividir una regla compuesta en variables booleanas intermedias hace la lógica más clara y evita errores de agrupación.',
+        statement:
+          'Completa los bloques TODO dentro de aplica_envio_gratis(compra, es_zona_restringida, es_vip) para devolver True si el cliente califica a envío gratis o False en caso contrario.',
+        rules: [
+          'La regla estándar se cumple si compra >= 50 y es_zona_restringida es False (not es_zona_restringida).',
+          'Un miembro VIP (es_vip == True) siempre obtiene envío gratis, incluso en zona restringida o con compra menor a 50.',
+          'Devuelve siempre un booleano (True o False).',
+        ],
+        starterCode: `def aplica_envio_gratis(compra, es_zona_restringida, es_vip):
+    # TODO 1: Evalúa si compra >= 50 y no es zona restringida
+    cumple_estandar = False
+
+    # TODO 2: Devuelve True si cumple_estandar o es_vip
+    return False
+
+
+print(aplica_envio_gratis(60, False, False))
+print(aplica_envio_gratis(20, True, True))`,
+        tests: [
+          {
+            id: 'mod3-complete-t1',
+            name: 'Compra exacta de 50 sin restricción',
+            description: 'aplica_envio_gratis(50, False, False) debe devolver True.',
+            actualExpr: 'aplica_envio_gratis(50, False, False)',
+            expectedExpr: 'True',
+          },
+          {
+            id: 'mod3-complete-t2',
+            name: 'Compra alta pero en zona restringida sin VIP',
+            description: 'aplica_envio_gratis(80, True, False) debe devolver False.',
+            actualExpr: 'aplica_envio_gratis(80, True, False)',
+            expectedExpr: 'False',
+          },
+          {
+            id: 'mod3-complete-t3',
+            name: 'Cliente VIP en zona restringida con compra baja',
+            description: 'aplica_envio_gratis(20, True, True) debe devolver True.',
+            actualExpr: 'aplica_envio_gratis(20, True, True)',
+            expectedExpr: 'True',
+          },
+          {
+            id: 'mod3-complete-t4',
+            name: 'Compra menor a 50 sin ser VIP',
+            description: 'aplica_envio_gratis(49.99, False, False) debe devolver False.',
+            actualExpr: 'aplica_envio_gratis(49.99, False, False)',
+            expectedExpr: 'False',
+          },
+        ],
+      },
+      {
+        id: 'mod3-scratch-riesgo',
+        section: 'basic',
+        moduleId: 'mod-3',
+        code: '3.4',
+        title: 'Clasificador de riesgo de póliza',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Prioridad de ramas if / elif / else con or',
+        microExplanation:
+          'Al clasificar niveles de riesgo, evalúa primero la categoría más crítica ("Alto") para que tenga prioridad sobre el resto. Usar elif garantiza que cada caso caiga en exactamente una categoría mutuamente excluyente.',
+        statement:
+          'Escribe desde cero la función clasificar_riesgo(edad, reclamos) que devuelva "Alto" si edad < 25 o reclamos >= 3, "Medio" si reclamos es 1 o 2, y "Bajo" en cualquier otro caso.',
+        rules: [
+          'Si edad < 25 o reclamos >= 3, devuelve "Alto" (tiene prioridad sobre las demás reglas).',
+          'Si no es "Alto" y reclamos es 1 o 2, devuelve "Medio".',
+          'En cualquier otro caso devuelve "Bajo".',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: clasificar_riesgo(edad, reclamos)
+
+`,
+        tests: [
+          {
+            id: 'mod3-scratch-riesgo-t1',
+            name: 'Riesgo alto por edad menor a 25',
+            description: 'clasificar_riesgo(22, 0) debe devolver "Alto".',
+            actualExpr: 'clasificar_riesgo(22, 0)',
+            expectedExpr: '"Alto"',
+          },
+          {
+            id: 'mod3-scratch-riesgo-t2',
+            name: 'Riesgo medio con 1 o 2 reclamos',
+            description: 'clasificar_riesgo(35, 2) debe devolver "Medio".',
+            actualExpr: 'clasificar_riesgo(35, 2)',
+            expectedExpr: '"Medio"',
+          },
+          {
+            id: 'mod3-scratch-riesgo-t3',
+            name: 'Riesgo bajo sin factores de alerta',
+            description: 'clasificar_riesgo(40, 0) debe devolver "Bajo".',
+            actualExpr: 'clasificar_riesgo(40, 0)',
+            expectedExpr: '"Bajo"',
+          },
+        ],
+      },
+      {
+        id: 'mod3-scratch-login',
+        section: 'basic',
+        moduleId: 'mod-3',
+        code: '3.5',
+        title: 'Validador de inicio de sesión',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Validación defensiva con truthy/falsy y and',
+        microExplanation:
+          'Un string con solo espacios ("   ") es truthy en Python, por lo que conviene aplicar .strip() antes de evaluarlo en un if. Combinar las tres condiciones con and exige que todas se cumplan para permitir el acceso.',
+        statement:
+          'Escribe desde cero la función validar_login(usuario, activo, intentos) que verifique que usuario no esté vacío tras limpiar espacios (usando truthy/falsy), que activo sea True y que intentos < 3; debe devolver "Acceso permitido" o "Acceso denegado".',
+        rules: [
+          'Limpia usuario con .strip() y evalúalo directamente como condición truthy/falsy.',
+          'Verifica que activo sea verdadero y que intentos sea estrictamente menor que 3.',
+          'Devuelve exactamente "Acceso permitido" si cumple todo, o "Acceso denegado" si falla alguna condición.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: validar_login(usuario, activo, intentos)
+
+`,
+        tests: [
+          {
+            id: 'mod3-scratch-login-t1',
+            name: 'Credenciales válidas con espacios alrededor del usuario',
+            description: 'validar_login("  carlos  ", True, 2) debe devolver "Acceso permitido".',
+            actualExpr: 'validar_login("  carlos  ", True, 2)',
+            expectedExpr: '"Acceso permitido"',
+          },
+          {
+            id: 'mod3-scratch-login-t2',
+            name: 'Usuario con solo espacios (falsy tras .strip())',
+            description: 'validar_login("   ", True, 0) debe devolver "Acceso denegado".',
+            actualExpr: 'validar_login("   ", True, 0)',
+            expectedExpr: '"Acceso denegado"',
+          },
+          {
+            id: 'mod3-scratch-login-t3',
+            name: 'Límite de intentos alcanzado (intentos == 3)',
+            description: 'validar_login("ana", True, 3) debe devolver "Acceso denegado".',
+            actualExpr: 'validar_login("ana", True, 3)',
+            expectedExpr: '"Acceso denegado"',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'mod-4',
