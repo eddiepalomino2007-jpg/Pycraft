@@ -1025,10 +1025,264 @@ print(extraer_extremos_tareas(["Diseñar", "Programar", "Probar"]))`,
   {
     id: 'mod-5',
     number: 5,
-    title: 'Diccionarios y conjuntos',
-    summary: 'Indexación O(1), agrupación por clave, deduplicación y cruces de datos.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Ciclos',
+    summary: 'Domina recorridos con for, while, range(), enumerate() y control de iteración con break y continue.',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod5-predict',
+        section: 'basic',
+        moduleId: 'mod-5',
+        code: '5.1',
+        title: 'Control de flujo con range(), continue y break',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Iteración con range(inicio, fin), continue y break',
+        microExplanation:
+          'range(1, 7) genera los enteros del 1 al 6 (el límite 7 es exclusivo). Dentro de un ciclo, continue salta el resto de la iteración actual y pasa al siguiente elemento, mientras que break detiene el ciclo por completo.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola. Luego pulsa «Evaluar Tests» para verificar tu predicción ejecutando Python real.',
+        rules: [
+          'Recuerda que range(1, 7) recorre 1, 2, 3, 4, 5 y 6.',
+          'Cuando n es par (n % 2 == 0), continue evita que se agregue a salida.',
+          'Al llegar a n == 5, break termina el ciclo antes de agregar el 5.',
+        ],
+        starterCode: `salida = []
+for n in range(1, 7):
+    if n == 5:
+        break
+    if n % 2 == 0:
+        continue
+    salida.append(str(n))
+
+print("-".join(salida))`,
+        expectedStdout: '1-3',
+        tests: [
+          {
+            id: 'mod5-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod5-predict-t2',
+            name: 'Primer impar conservado',
+            description: 'El primer valor de la salida corresponde a 1.',
+            actualExpr: '__prediction__.strip().split("-")[0]',
+            expectedExpr: '__actual_stdout__.strip().split("-")[0]',
+          },
+          {
+            id: 'mod5-predict-t3',
+            name: 'Corte en 5 tras omitir pares',
+            description: 'El último valor antes del break en 5 es 3.',
+            actualExpr: '__prediction__.strip().split("-")[-1] if "-" in __prediction__ else ""',
+            expectedExpr: '__actual_stdout__.strip().split("-")[-1]',
+          },
+        ],
+      },
+      {
+        id: 'mod5-debug',
+        section: 'basic',
+        moduleId: 'mod-5',
+        code: '5.2',
+        title: 'Conteo regresivo con límite incorrecto en while',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Condición de parada y decremento en ciclos while',
+        microExplanation:
+          'Un ciclo while repite su bloque mientras la condición sea verdadera, por lo que tanto el límite como la actualización del contador son críticos. Usar > 1 en lugar de >= 1 (o > 0) detiene el ciclo un paso antes y deja fuera el último número.',
+        statement:
+          'La función suma_regresiva(n) debe sumar todos los enteros desde n bajando hasta 1 (por ejemplo, para 4 debe devolver 4 + 3 + 2 + 1 = 10). El ciclo while actual deja fuera el último número: encuéntralo y corrígelo.',
+        rules: [
+          'Mantén la estructura con ciclo while y decremento contador -= 1.',
+          'Asegúrate de incluir el 1 en la suma regresiva.',
+          'Si n es 0 o negativo, la función debe devolver 0.',
+        ],
+        starterCode: `def suma_regresiva(n):
+    total = 0
+    contador = n
+    while contador > 1:
+        total += contador
+        contador -= 1
+    return total
+
+
+print(suma_regresiva(4))`,
+        tests: [
+          {
+            id: 'mod5-debug-t1',
+            name: 'Suma regresiva desde 4 (4 + 3 + 2 + 1)',
+            description: 'suma_regresiva(4) debe devolver 10.',
+            actualExpr: 'suma_regresiva(4)',
+            expectedExpr: '10',
+          },
+          {
+            id: 'mod5-debug-t2',
+            name: 'Caso límite con n = 1',
+            description: 'suma_regresiva(1) debe devolver 1.',
+            actualExpr: 'suma_regresiva(1)',
+            expectedExpr: '1',
+          },
+          {
+            id: 'mod5-debug-t3',
+            name: 'Caso base con n = 0',
+            description: 'suma_regresiva(0) debe devolver 0.',
+            actualExpr: 'suma_regresiva(0)',
+            expectedExpr: '0',
+          },
+        ],
+      },
+      {
+        id: 'mod5-complete',
+        section: 'basic',
+        moduleId: 'mod-5',
+        code: '5.3',
+        title: 'Lista numerada con enumerate()',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'Desempaquetado de índice y valor con enumerate(..., start=1)',
+        microExplanation:
+          'enumerate(iterable, start=1) entrega pares (indice, elemento) comenzando en 1 sin necesidad de llevar un contador manual. Es la forma idiomática y limpia de numerar elementos al recorrer una lista.',
+        statement:
+          'Completa los bloques TODO dentro de numerar_nombres(nombres) usando enumerate(..., start=1) para devolver una lista de strings con formato "1. Ana", "2. Luis", etc.',
+        rules: [
+          'Usa un ciclo for con enumerate(nombres, start=1).',
+          'Cada elemento de la lista resultante debe tener el formato exacto "<numero>. <nombre>".',
+          'Si la lista nombres está vacía, devuelve [].',
+        ],
+        starterCode: `def numerar_nombres(nombres):
+    resultado = []
+
+    # TODO 1: Recorre nombres con enumerate(nombres, start=1)
+    # TODO 2: Agrega cada texto formateado "1. Ana" a resultado
+
+    return resultado
+
+
+print(numerar_nombres(["Ana", "Luis", "Sofía"]))`,
+        tests: [
+          {
+            id: 'mod5-complete-t1',
+            name: 'Lista con tres nombres',
+            description: 'numerar_nombres(["Ana", "Luis", "Sofía"]) debe devolver ["1. Ana", "2. Luis", "3. Sofía"].',
+            actualExpr: 'numerar_nombres(["Ana", "Luis", "Sofía"])',
+            expectedExpr: '["1. Ana", "2. Luis", "3. Sofía"]',
+          },
+          {
+            id: 'mod5-complete-t2',
+            name: 'Lista con un solo nombre',
+            description: 'numerar_nombres(["Carlos"]) debe devolver ["1. Carlos"].',
+            actualExpr: 'numerar_nombres(["Carlos"])',
+            expectedExpr: '["1. Carlos"]',
+          },
+          {
+            id: 'mod5-complete-t3',
+            name: 'Lista vacía',
+            description: 'numerar_nombres([]) debe devolver [].',
+            actualExpr: 'numerar_nombres([])',
+            expectedExpr: '[]',
+          },
+        ],
+      },
+      {
+        id: 'mod5-scratch-negativo',
+        section: 'basic',
+        moduleId: 'mod-5',
+        code: '5.4',
+        title: 'Primer número negativo con break',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Búsqueda temprana con for y break',
+        microExplanation:
+          'Cuando buscas la primera coincidencia en una lista, usar break detiene el recorrido apenas la encuentras, evitando trabajo innecesario. Inicializar el resultado en None cubre automáticamente el caso en que ningún elemento cumple la condición.',
+        statement:
+          'Escribe desde cero la función primer_negativo(numeros) que recorra la lista y use break para devolver el primer número menor que 0 que encuentre, o None si todos son positivos o cero.',
+        rules: [
+          'Recorre numeros en orden y detén el ciclo con break en cuanto encuentres un valor < 0.',
+          'El 0 no es negativo; solo cuentan valores estrictamente menores que 0.',
+          'Si no hay negativos o la lista está vacía, devuelve None.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: primer_negativo(numeros)
+
+`,
+        tests: [
+          {
+            id: 'mod5-scratch-negativo-t1',
+            name: 'Devuelve el primer negativo aunque haya varios',
+            description: 'primer_negativo([4, 0, -3, -9, 2]) debe devolver -3.',
+            actualExpr: 'primer_negativo([4, 0, -3, -9, 2])',
+            expectedExpr: '-3',
+          },
+          {
+            id: 'mod5-scratch-negativo-t2',
+            name: 'Solo positivos y cero',
+            description: 'primer_negativo([0, 5, 12]) debe devolver None.',
+            actualExpr: 'primer_negativo([0, 5, 12])',
+            expectedExpr: 'None',
+          },
+          {
+            id: 'mod5-scratch-negativo-t3',
+            name: 'Lista vacía',
+            description: 'primer_negativo([]) debe devolver None.',
+            actualExpr: 'primer_negativo([])',
+            expectedExpr: 'None',
+          },
+        ],
+      },
+      {
+        id: 'mod5-scratch-validos',
+        section: 'basic',
+        moduleId: 'mod-5',
+        code: '5.5',
+        title: 'Suma de montos válidos con continue',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Filtrado de iteraciones con continue y acumulador',
+        microExplanation:
+          'La sentencia continue omite el resto del cuerpo del ciclo para los elementos que no cumplen una regla, manteniendo el código plano sin if anidados. Un acumulador inicializado en 0 garantiza un resultado correcto incluso sin montos válidos.',
+        statement:
+          'Escribe desde cero la función sumar_validos(montos) que recorra una lista de números, ignore con continue los valores negativos o iguales a cero y devuelva la suma total de los montos válidos.',
+        rules: [
+          'Ignora cualquier monto <= 0 utilizando continue.',
+          'Acumula únicamente los montos estrictamente mayores que 0.',
+          'Si ningún monto es válido o la lista está vacía, devuelve 0.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: sumar_validos(montos)
+
+`,
+        tests: [
+          {
+            id: 'mod5-scratch-validos-t1',
+            name: 'Mezcla de positivos, ceros y negativos',
+            description: 'sumar_validos([100, -20, 0, 50, -5]) debe devolver 150.',
+            actualExpr: 'sumar_validos([100, -20, 0, 50, -5])',
+            expectedExpr: '150',
+          },
+          {
+            id: 'mod5-scratch-validos-t2',
+            name: 'Todos inválidos (negativos y cero)',
+            description: 'sumar_validos([-10, 0, -3.5]) debe devolver 0.',
+            actualExpr: 'sumar_validos([-10, 0, -3.5])',
+            expectedExpr: '0',
+          },
+          {
+            id: 'mod5-scratch-validos-t3',
+            name: 'Montos decimales válidos con ceros y negativos',
+            description: 'sumar_validos([12.5, 0, 7.5, -1]) debe devolver 20.0.',
+            actualExpr: 'sumar_validos([12.5, 0, 7.5, -1])',
+            expectedExpr: '20.0',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'mod-6',
