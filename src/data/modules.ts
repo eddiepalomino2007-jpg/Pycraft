@@ -769,10 +769,258 @@ print(aplica_envio_gratis(20, True, True))`,
   {
     id: 'mod-4',
     number: 4,
-    title: 'Listas, tuplas y slicing',
-    summary: 'Transformación de secuencias, mutabilidad, desempaquetado y comprensiones.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Listas y tuplas',
+    summary: 'Domina indexación negativa, slicing, .append(), .pop(), sorted() y la diferencia entre listas mutables y tuplas inmutables.',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod4-predict',
+        section: 'basic',
+        moduleId: 'mod-4',
+        code: '4.1',
+        title: 'Slicing, índice negativo y .pop() en listas',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Mutación con .pop(), indexación negativa y slicing [inicio:fin]',
+        microExplanation:
+          'Las listas son mutables: .pop() elimina el último elemento de la lista original y lo devuelve. A partir de esa línea, los índices negativos como [-1] y cualquier slicing [inicio:fin] operan sobre la lista ya modificada.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola (incluyendo corchetes, comas y espacios de la sublista). Luego pulsa «Evaluar Tests» para verificar tu predicción con Python real.',
+        rules: [
+          'datos.pop() extrae y elimina el último elemento de datos.',
+          'datos[-1] accede al nuevo último elemento después de ejecutar .pop().',
+          'datos[1:3] incluye los índices 1 y 2 (el límite 3 es exclusivo).',
+        ],
+        starterCode: `datos = [10, 20, 30, 40, 50]
+ultimo = datos.pop()
+penultimo = datos[-1]
+sub = datos[1:3]
+
+print(f"{ultimo}|{penultimo}|{sub}")`,
+        expectedStdout: '50|40|[20, 30]',
+        tests: [
+          {
+            id: 'mod4-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod4-predict-t2',
+            name: 'Elemento extraído con .pop() y nuevo [-1]',
+            description: 'Las dos primeras secciones reflejan 50 y el nuevo último elemento 40.',
+            actualExpr: '"|".join(__prediction__.strip().split("|")[:2])',
+            expectedExpr: '"|".join(__actual_stdout__.strip().split("|")[:2])',
+          },
+          {
+            id: 'mod4-predict-t3',
+            name: 'Sublista obtenida con slicing [1:3]',
+            description: 'La tercera sección refleja datos[1:3] -> [20, 30].',
+            actualExpr: '__prediction__.strip().split("|")[-1] if "|" in __prediction__ else ""',
+            expectedExpr: '__actual_stdout__.strip().split("|")[-1]',
+          },
+        ],
+      },
+      {
+        id: 'mod4-debug',
+        section: 'basic',
+        moduleId: 'mod-4',
+        code: '4.2',
+        title: 'El clásico bug de .append() que devuelve None',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Mutabilidad en sitio de .append() frente a retorno None',
+        microExplanation:
+          'A diferencia de los métodos de strings, .append() modifica la lista directamente en memoria y siempre devuelve None. Si haces productos = productos.append("Café"), sobrescribes tu lista con None y pierdes la referencia.',
+        statement:
+          'La función agregar_cafe(productos) debe añadir "Café" al final de la lista recibida y devolver la lista actualizada. Ejecuta el código, observa por qué imprime None y corrige el error.',
+        rules: [
+          'Llama a productos.append("Café") sin reasignar su valor de retorno.',
+          'Devuelve la lista productos actualizada con "Café" al final.',
+          'Debe funcionar incluso si la lista inicial está vacía.',
+        ],
+        starterCode: `def agregar_cafe(productos):
+    productos = productos.append("Café")
+    return productos
+
+
+print(agregar_cafe(["Té", "Pan"]))`,
+        tests: [
+          {
+            id: 'mod4-debug-t1',
+            name: 'Lista con productos existentes',
+            description: 'agregar_cafe(["Té", "Pan"]) debe devolver ["Té", "Pan", "Café"].',
+            actualExpr: 'agregar_cafe(["Té", "Pan"])',
+            expectedExpr: '["Té", "Pan", "Café"]',
+          },
+          {
+            id: 'mod4-debug-t2',
+            name: 'Lista vacía',
+            description: 'agregar_cafe([]) debe devolver ["Café"].',
+            actualExpr: 'agregar_cafe([])',
+            expectedExpr: '["Café"]',
+          },
+          {
+            id: 'mod4-debug-t3',
+            name: 'Lista con un solo elemento',
+            description: 'agregar_cafe(["Leche"]) debe devolver ["Leche", "Café"].',
+            actualExpr: 'agregar_cafe(["Leche"])',
+            expectedExpr: '["Leche", "Café"]',
+          },
+        ],
+      },
+      {
+        id: 'mod4-complete',
+        section: 'basic',
+        moduleId: 'mod-4',
+        code: '4.3',
+        title: 'Extraer primera y última tarea en una tupla',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'Combinación de .pop() en listas y retorno inmutable con tuplas',
+        microExplanation:
+          'Las listas son ideales para colecciones que cambian (como quitar el último elemento con .pop()), mientras que las tuplas (a, b) son inmutables y perfectas para devolver registros fijos de tamaño conocido.',
+        statement:
+          'Completa los bloques TODO dentro de extraer_extremos_tareas(tareas) para eliminar la última tarea de la lista con .pop() y devolver una tupla con (primera_tarea, tarea_eliminada).',
+        rules: [
+          'tareas siempre contiene al menos 2 elementos.',
+          'Usa tareas.pop() para extraer y eliminar la última tarea.',
+          'Devuelve exactamente una tupla (primera_tarea, tarea_eliminada), no una lista.',
+        ],
+        starterCode: `def extraer_extremos_tareas(tareas):
+    # TODO 1: Elimina la última tarea con .pop() y guárdala
+    tarea_eliminada = ""
+
+    # TODO 2: Obtén la primera tarea de la lista
+    primera_tarea = ""
+
+    return (primera_tarea, tarea_eliminada)
+
+
+print(extraer_extremos_tareas(["Diseñar", "Programar", "Probar"]))`,
+        tests: [
+          {
+            id: 'mod4-complete-t1',
+            name: 'Lista de tres tareas',
+            description: 'extraer_extremos_tareas(["Diseñar", "Programar", "Probar"]) debe devolver ("Diseñar", "Probar").',
+            actualExpr: 'extraer_extremos_tareas(["Diseñar", "Programar", "Probar"])',
+            expectedExpr: '("Diseñar", "Probar")',
+          },
+          {
+            id: 'mod4-complete-t2',
+            name: 'Lista mínima de dos tareas',
+            description: 'extraer_extremos_tareas(["Abrir", "Cerrar"]) debe devolver ("Abrir", "Cerrar").',
+            actualExpr: 'extraer_extremos_tareas(["Abrir", "Cerrar"])',
+            expectedExpr: '("Abrir", "Cerrar")',
+          },
+          {
+            id: 'mod4-complete-t3',
+            name: 'Lista de cuatro tareas',
+            description: 'extraer_extremos_tareas(["A", "B", "C", "D"]) debe devolver ("A", "D").',
+            actualExpr: 'extraer_extremos_tareas(["A", "B", "C", "D"])',
+            expectedExpr: '("A", "D")',
+          },
+        ],
+      },
+      {
+        id: 'mod4-scratch-top3',
+        section: 'basic',
+        moduleId: 'mod-4',
+        code: '4.4',
+        title: 'Top 3 puntajes sin mutar el original',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Ordenamiento no destructivo con sorted(..., reverse=True) y slicing',
+        microExplanation:
+          'Mientras que lista.sort() modifica la lista original en sitio, sorted(lista, reverse=True) crea una nueva lista ordenada de mayor a menor sin tocar el argumento recibido. Combinarlo con [:3] extrae los tres primeros valores.',
+        statement:
+          'Escribe desde cero la función top_tres(puntajes) que reciba una lista de números y devuelva una nueva lista con los 3 valores más altos ordenados de mayor a menor, sin modificar la lista original.',
+        rules: [
+          'Usa sorted(puntajes, reverse=True) para no alterar la lista recibida.',
+          'Devuelve una nueva lista con los 3 valores más altos usando slicing [:3].',
+          'La lista original pasada como argumento debe quedar exactamente igual tras llamar a la función.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: top_tres(puntajes)
+
+`,
+        tests: [
+          {
+            id: 'mod4-scratch-top3-t1',
+            name: 'Lista variada de enteros',
+            description: 'top_tres([12, 45, 7, 89, 34, 60]) debe devolver [89, 60, 45].',
+            actualExpr: 'top_tres([12, 45, 7, 89, 34, 60])',
+            expectedExpr: '[89, 60, 45]',
+          },
+          {
+            id: 'mod4-scratch-top3-t2',
+            name: 'Valores decimales con empates',
+            description: 'top_tres([10.5, 10.5, 3.2, 18.0]) debe devolver [18.0, 10.5, 10.5].',
+            actualExpr: 'top_tres([10.5, 10.5, 3.2, 18.0])',
+            expectedExpr: '[18.0, 10.5, 10.5]',
+          },
+          {
+            id: 'mod4-scratch-top3-t3',
+            name: 'La lista original permanece intacta',
+            description: 'Al evaluar [5, 1, 9, 3, 7], devuelve [9, 7, 5] y la lista original sigue siendo [5, 1, 9, 3, 7].',
+            actualExpr: '(lambda orig: (top_tres(orig), orig))([5, 1, 9, 3, 7])',
+            expectedExpr: '([9, 7, 5], [5, 1, 9, 3, 7])',
+          },
+        ],
+      },
+      {
+        id: 'mod4-scratch-extremos',
+        section: 'basic',
+        moduleId: 'mod-4',
+        code: '4.5',
+        title: 'Resumen estadístico en tupla inmutable',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Agregación con min(), max(), sum(), len() y retorno en tupla',
+        microExplanation:
+          'Python incluye funciones integradas como min(), max(), sum() y len() que operan directamente sobre listas numéricas. Devolver los resultados empaquetados en una tupla (minimo, maximo, promedio) asegura una estructura fija e inmutable.',
+        statement:
+          'Escribe desde cero la función resumen_extremos(valores) que reciba una lista no vacía de números y devuelva una tupla (minimo, maximo, promedio) con el promedio redondeado a 2 decimales usando round().',
+        rules: [
+          'Calcula el mínimo con min(valores) y el máximo con max(valores).',
+          'Calcula el promedio con sum(valores) / len(valores) y redondéalo a 2 decimales con round(..., 2).',
+          'Devuelve exactamente una tupla (minimo, maximo, promedio), no una lista.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: resumen_extremos(valores)
+
+`,
+        tests: [
+          {
+            id: 'mod4-scratch-extremos-t1',
+            name: 'Promedio exacto con enteros',
+            description: 'resumen_extremos([10, 20, 30]) debe devolver (10, 30, 20.0).',
+            actualExpr: 'resumen_extremos([10, 20, 30])',
+            expectedExpr: '(10, 30, 20.0)',
+          },
+          {
+            id: 'mod4-scratch-extremos-t2',
+            name: 'Redondeo periódico a 2 decimales',
+            description: 'resumen_extremos([4, 5, 10]) debe devolver (4, 10, 6.33).',
+            actualExpr: 'resumen_extremos([4, 5, 10])',
+            expectedExpr: '(4, 10, 6.33)',
+          },
+          {
+            id: 'mod4-scratch-extremos-t3',
+            name: 'Números negativos y decimales',
+            description: 'resumen_extremos([-5.5, 2.5, 8.0, 1.25]) debe devolver (-5.5, 8.0, 1.56).',
+            actualExpr: 'resumen_extremos([-5.5, 2.5, 8.0, 1.25])',
+            expectedExpr: '(-5.5, 8.0, 1.56)',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'mod-5',
