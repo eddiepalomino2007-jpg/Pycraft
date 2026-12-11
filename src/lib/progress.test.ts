@@ -56,16 +56,23 @@ test('failing adds exercise to review queue and passing clears it and updates pr
   assert.deepEqual(summary, { completed: 1, total: 4, percent: 25 });
 });
 
-test('curriculum Phase 1 data structure satisfies all module and business case requirements', () => {
+test('curriculum data structure satisfies all module and business case requirements', () => {
   assert.equal(MODULES.length, 7);
   assert.equal(MODULES[0].status, 'available');
   assert.equal(MODULES[0].exercises.length, 4);
 
-  const kinds = MODULES[0].exercises.map((e) => e.kind);
-  assert.deepEqual(kinds, ['predict', 'debug', 'complete', 'scratch']);
+  const mod1Kinds = MODULES[0].exercises.map((e) => e.kind);
+  assert.deepEqual(mod1Kinds, ['predict', 'debug', 'complete', 'scratch']);
   assert.equal(MODULES[0].exercises[3].tests.length, 3);
 
-  for (let i = 1; i < 7; i++) {
+  assert.equal(MODULES[1].status, 'available');
+  assert.equal(MODULES[1].exercises.length, 5);
+  const mod2Kinds = MODULES[1].exercises.map((e) => e.kind);
+  assert.deepEqual(mod2Kinds, ['predict', 'debug', 'complete', 'scratch', 'scratch']);
+  assert.equal(MODULES[1].exercises[3].tests.length, 3);
+  assert.equal(MODULES[1].exercises[4].tests.length, 3);
+
+  for (let i = 2; i < 7; i++) {
     assert.equal(MODULES[i].status, 'coming_soon');
   }
 
@@ -76,5 +83,5 @@ test('curriculum Phase 1 data structure satisfies all module and business case r
     assert.ok(bc.architectureHints && bc.architectureHints.length >= 3);
   }
 
-  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 6);
+  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 11);
 });

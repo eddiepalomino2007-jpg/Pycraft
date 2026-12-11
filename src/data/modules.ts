@@ -232,10 +232,260 @@ print(calcular_envio(40, False, 7.5))`,
   {
     id: 'mod-2',
     number: 2,
-    title: 'Control de flujo y condicionales',
-    summary: 'Decisiones anidadas, cláusulas de guarda y clasificación de rangos.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Strings',
+    summary: 'Domina f-strings, slicing con índices negativos y pasos, y métodos clave (.strip(), .split(), .lower(), .upper(), .replace()).',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod2-predict',
+        section: 'basic',
+        moduleId: 'mod-2',
+        code: '2.1',
+        title: 'Slicing negativo, pasos y mayúsculas',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Slicing [inicio:fin:paso], índices negativos y .upper()/.lower()',
+        microExplanation:
+          'El slicing extrae subcadenas con texto[inicio:fin:paso] (el índice fin es exclusivo). Los índices negativos cuentan desde el final (-1 es el último carácter) y el paso -1 invierte la cadena. Métodos como .upper() y .lower() transforman el texto sin alterar el original.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola (respetando mayúsculas, minúsculas y guiones). Luego pulsa «Evaluar Tests» para verificar tu predicción con Python real.',
+        rules: [
+          'Recuerda que los índices inician en 0 y el límite superior del slicing no se incluye.',
+          'codigo[-4:] toma los últimos 4 caracteres y [::-1] los invierte.',
+          'En codigo[2:7:2], avanza de 2 en 2 desde el índice 2 hasta antes del 7.',
+        ],
+        starterCode: `codigo = "PyCraft-2026"
+prefijo = codigo[:2].upper()
+anio_invertido = codigo[-4:][::-1]
+salto = codigo[2:7:2].lower()
+
+print(f"{prefijo}-{salto}-{anio_invertido}")`,
+        expectedStdout: 'PY-cat-6202',
+        tests: [
+          {
+            id: 'mod2-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod2-predict-t2',
+            name: 'Prefijo con slicing y .upper()',
+            description: 'La primera sección corresponde a codigo[:2].upper().',
+            actualExpr: '__prediction__.strip().split("-")[0]',
+            expectedExpr: '__actual_stdout__.strip().split("-")[0]',
+          },
+          {
+            id: 'mod2-predict-t3',
+            name: 'Paso en slicing e inversión negativa',
+            description: 'Las dos últimas secciones reflejan [2:7:2].lower() y [-4:][::-1].',
+            actualExpr: '"-".join(__prediction__.strip().split("-")[1:])',
+            expectedExpr: '"-".join(__actual_stdout__.strip().split("-")[1:])',
+          },
+        ],
+      },
+      {
+        id: 'mod2-debug',
+        section: 'basic',
+        moduleId: 'mod-2',
+        code: '2.2',
+        title: 'Nombre de usuario sin limpiar',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Inmutabilidad de strings, .strip() y f-strings',
+        microExplanation:
+          'En Python los strings son inmutables: ningún método modifica la cadena original en sitio. Llamar a texto.strip() o texto.lower() devuelve un nuevo string que se pierde si no lo reasignas a una variable o lo encadenas.',
+        statement:
+          'La función formatear_usuario(nombre_crudo) debe eliminar espacios o saltos de línea en los extremos, convertir el texto a minúsculas y devolverlo con el prefijo "@" usando una f-string. Encuentra por qué el código actual devuelve el texto sin cambios y corrígelo.',
+        rules: [
+          'Elimina espacios, tabulaciones y saltos de línea en ambos extremos con .strip().',
+          'Convierte el resultado a minúsculas con .lower().',
+          'Devuelve una f-string con el formato exacto "@<usuario_limpio>".',
+        ],
+        starterCode: `def formatear_usuario(nombre_crudo):
+    nombre_crudo.strip()
+    nombre_crudo.lower()
+    return f"@{nombre_crudo}"
+
+
+print(formatear_usuario("  Ana_Dev  "))`,
+        tests: [
+          {
+            id: 'mod2-debug-t1',
+            name: 'Usuario con espacios y mayúsculas mixtas',
+            description: 'formatear_usuario("  Ana_Dev  ") debe devolver "@ana_dev".',
+            actualExpr: 'formatear_usuario("  Ana_Dev  ")',
+            expectedExpr: '"@ana_dev"',
+          },
+          {
+            id: 'mod2-debug-t2',
+            name: 'Usuario con tabulación y salto de línea',
+            description: 'formatear_usuario("\\tCarlos99\\n") debe devolver "@carlos99".',
+            actualExpr: 'formatear_usuario("\\tCarlos99\\n")',
+            expectedExpr: '"@carlos99"',
+          },
+          {
+            id: 'mod2-debug-t3',
+            name: 'Usuario en mayúsculas sin espacios',
+            description: 'formatear_usuario("MARIA") debe devolver "@maria".',
+            actualExpr: 'formatear_usuario("MARIA")',
+            expectedExpr: '"@maria"',
+          },
+        ],
+      },
+      {
+        id: 'mod2-complete',
+        section: 'basic',
+        moduleId: 'mod-2',
+        code: '2.3',
+        title: 'Extractor de dominio de correo',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'Separación de texto con .split() y normalización con .lower()',
+        microExplanation:
+          'El método .split(separador) divide un string en una lista de partes usando el separador indicado. En un correo válido, dividir por "@" entrega el usuario en el índice 0 y el dominio en el índice 1.',
+        statement:
+          'Completa los bloques TODO dentro de extraer_dominio(correo) para obtener el dominio de un correo electrónico usando .split() y devolverlo siempre en minúsculas.',
+        rules: [
+          'correo siempre contiene exactamente un símbolo "@".',
+          'Usa .split("@") sobre correo_limpio para separar usuario y dominio.',
+          'Devuelve únicamente el dominio en minúsculas y sin espacios en los extremos.',
+        ],
+        starterCode: `def extraer_dominio(correo):
+    correo_limpio = correo.strip()
+
+    # TODO 1: Divide correo_limpio por "@" y extrae el dominio
+    partes = []
+    dominio = ""
+
+    # TODO 2: Devuelve el dominio en minúsculas
+    return dominio
+
+
+print(extraer_dominio("  Sofia@Empresa.COM  "))`,
+        tests: [
+          {
+            id: 'mod2-complete-t1',
+            name: 'Correo con espacios y mayúsculas',
+            description: 'extraer_dominio("  Sofia@Empresa.COM  ") debe devolver "empresa.com".',
+            actualExpr: 'extraer_dominio("  Sofia@Empresa.COM  ")',
+            expectedExpr: '"empresa.com"',
+          },
+          {
+            id: 'mod2-complete-t2',
+            name: 'Correo con dominio en formato mixto',
+            description: 'extraer_dominio("soporte@PyCraft.IO") debe devolver "pycraft.io".',
+            actualExpr: 'extraer_dominio("soporte@PyCraft.IO")',
+            expectedExpr: '"pycraft.io"',
+          },
+          {
+            id: 'mod2-complete-t3',
+            name: 'Correo con subdominio',
+            description: 'extraer_dominio("ventas.latam@Sub.Dominio.org") debe devolver "sub.dominio.org".',
+            actualExpr: 'extraer_dominio("ventas.latam@Sub.Dominio.org")',
+            expectedExpr: '"sub.dominio.org"',
+          },
+        ],
+      },
+      {
+        id: 'mod2-scratch-codigo',
+        section: 'basic',
+        moduleId: 'mod-2',
+        code: '2.4',
+        title: 'Normalizador de códigos internos',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Encadenamiento de .strip(), .upper() y .replace()',
+        microExplanation:
+          'Como cada método de string devuelve una nueva cadena, puedes encadenarlos de izquierda a derecha en una expresión limpia: texto.strip().upper().replace("_", "-"). El método .replace(viejo, nuevo) sustituye todas las ocurrencias encontradas.',
+        statement:
+          'Escribe desde cero la función normalizar_codigo(texto) que elimine los espacios sobrantes al inicio y al final, convierta todo a mayúsculas y reemplace cada guion bajo "_" por un guion "-".',
+        rules: [
+          'Usa .strip() para limpiar espacios, tabulaciones o saltos de línea en los extremos.',
+          'Convierte toda la cadena a mayúsculas con .upper().',
+          'Reemplaza todos los "_" por "-" con .replace("_", "-").',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: normalizar_codigo(texto)
+
+`,
+        tests: [
+          {
+            id: 'mod2-scratch-codigo-t1',
+            name: 'Espacios externos, minúsculas y varios guiones bajos',
+            description: 'normalizar_codigo("  sku_ab_102  ") debe devolver "SKU-AB-102".',
+            actualExpr: 'normalizar_codigo("  sku_ab_102  ")',
+            expectedExpr: '"SKU-AB-102"',
+          },
+          {
+            id: 'mod2-scratch-codigo-t2',
+            name: 'Tabulaciones y saltos de línea en los extremos',
+            description: 'normalizar_codigo("\\tprod_2026_x\\n") debe devolver "PROD-2026-X".',
+            actualExpr: 'normalizar_codigo("\\tprod_2026_x\\n")',
+            expectedExpr: '"PROD-2026-X"',
+          },
+          {
+            id: 'mod2-scratch-codigo-t3',
+            name: 'Código sin espacios sobrantes',
+            description: 'normalizar_codigo("inv_01") debe devolver "INV-01".',
+            actualExpr: 'normalizar_codigo("inv_01")',
+            expectedExpr: '"INV-01"',
+          },
+        ],
+      },
+      {
+        id: 'mod2-scratch-producto',
+        section: 'basic',
+        moduleId: 'mod-2',
+        code: '2.5',
+        title: 'Ficha formateada de producto',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Formato numérico en f-strings (:.2f) y .capitalize()',
+        microExplanation:
+          'El método .capitalize() pone en mayúscula solo el primer carácter y el resto en minúsculas. Dentro de una f-string, el especificador {precio:.2f} redondea y fuerza siempre dos decimales, incluso si el número es entero.',
+        statement:
+          'Escribe desde cero la función resumen_producto(nombre, precio) que limpie los espacios externos de nombre, lo capitalice y devuelva una f-string con el formato exacto "Producto: <Nombre> | Precio: $<precio con 2 decimales>".',
+        rules: [
+          'Limpia nombre con .strip() antes de aplicar .capitalize().',
+          'Formatea precio con exactamente 2 decimales usando :.2f dentro de la f-string.',
+          'Respeta los espacios, el separador " | " y el símbolo "$" del formato exacto.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: resumen_producto(nombre, precio)
+
+`,
+        tests: [
+          {
+            id: 'mod2-scratch-producto-t1',
+            name: 'Nombre con espacios y precio con un decimal',
+            description: 'resumen_producto("  teclado MECÁNICO  ", 79.5) debe devolver "Producto: Teclado mecánico | Precio: $79.50".',
+            actualExpr: 'resumen_producto("  teclado MECÁNICO  ", 79.5)',
+            expectedExpr: '"Producto: Teclado mecánico | Precio: $79.50"',
+          },
+          {
+            id: 'mod2-scratch-producto-t2',
+            name: 'Precio entero formateado con .00',
+            description: 'resumen_producto("mouse", 25) debe devolver "Producto: Mouse | Precio: $25.00".',
+            actualExpr: 'resumen_producto("mouse", 25)',
+            expectedExpr: '"Producto: Mouse | Precio: $25.00"',
+          },
+          {
+            id: 'mod2-scratch-producto-t3',
+            name: 'Nombre en mayúsculas con redondeo a 2 decimales',
+            description: 'resumen_producto("\\tMONITOR 4K\\n", 129.456) debe devolver "Producto: Monitor 4k | Precio: $129.46".',
+            actualExpr: 'resumen_producto("\\tMONITOR 4K\\n", 129.456)',
+            expectedExpr: '"Producto: Monitor 4k | Precio: $129.46"',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'mod-3',
