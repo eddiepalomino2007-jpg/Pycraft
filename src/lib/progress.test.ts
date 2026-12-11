@@ -100,9 +100,12 @@ test('curriculum data structure satisfies all module and business case requireme
   assert.equal(MODULES[5].exercises[3].tests.length, 3);
   assert.equal(MODULES[5].exercises[4].tests.length, 3);
 
-  for (let i = 6; i < 7; i++) {
-    assert.equal(MODULES[i].status, 'coming_soon');
-  }
+  assert.equal(MODULES[6].status, 'available');
+  assert.equal(MODULES[6].exercises.length, 5);
+  const mod7Kinds = MODULES[6].exercises.map((e) => e.kind);
+  assert.deepEqual(mod7Kinds, ['predict', 'debug', 'complete', 'scratch', 'scratch']);
+  assert.equal(MODULES[6].exercises[3].tests.length, 3);
+  assert.equal(MODULES[6].exercises[4].tests.length, 3);
 
   assert.equal(BUSINESS_CASES.length, 2);
   for (const bc of BUSINESS_CASES) {
@@ -111,5 +114,5 @@ test('curriculum data structure satisfies all module and business case requireme
     assert.ok(bc.architectureHints && bc.architectureHints.length >= 3);
   }
 
-  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 31);
+  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 36);
 });

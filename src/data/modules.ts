@@ -1545,10 +1545,255 @@ print(productos_premium({"Mouse": 18, "Teclado": 45, "Monitor": 210}))`,
   {
     id: 'mod-7',
     number: 7,
-    title: 'Errores y limpieza de strings',
-    summary: 'Validación defensiva con try/except y normalización de textos reales.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Funciones y List Comprehensions',
+    summary: 'Domina def, argumentos por defecto, return frente a print(), alcance de variables (scope) y list comprehensions con condición.',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod7-predict',
+        section: 'basic',
+        moduleId: 'mod-7',
+        code: '7.1',
+        title: 'Scope local vs global y retorno implícito None',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Alcance de variables (scope) y funciones sin return',
+        microExplanation:
+          'Asignar una variable dentro de una función crea una variable local independiente que no modifica la variable global del mismo nombre. Además, toda función en Python sin sentencia return devuelve None automáticamente.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola. Luego pulsa «Evaluar Tests» para verificar tu predicción ejecutando Python real.',
+        rules: [
+          'precio = 80 dentro de aplicar_promo() solo existe en el ámbito local de esa función.',
+          'Al no existir un return en aplicar_promo(), resultado recibe None.',
+          'Respeta las mayúsculas en None y el separador "|" sin espacios extra.',
+        ],
+        starterCode: `precio = 100
+
+def aplicar_promo():
+    precio = 80
+
+resultado = aplicar_promo()
+print(f"{precio}|{resultado}")`,
+        expectedStdout: '100|None',
+        tests: [
+          {
+            id: 'mod7-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod7-predict-t2',
+            name: 'Variable global sin modificar (scope)',
+            description: 'La primera sección conserva el valor global 100.',
+            actualExpr: '__prediction__.strip().split("|")[0]',
+            expectedExpr: '__actual_stdout__.strip().split("|")[0]',
+          },
+          {
+            id: 'mod7-predict-t3',
+            name: 'Retorno implícito sin return',
+            description: 'La segunda sección refleja None.',
+            actualExpr: '__prediction__.strip().split("|")[-1] if "|" in __prediction__ else ""',
+            expectedExpr: '__actual_stdout__.strip().split("|")[-1]',
+          },
+        ],
+      },
+      {
+        id: 'mod7-debug',
+        section: 'basic',
+        moduleId: 'mod-7',
+        code: '7.2',
+        title: 'print() en lugar de return provoca TypeError',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Diferencia entre print() y return en funciones',
+        microExplanation:
+          'print() solo muestra texto en la consola, pero hace que la función devuelva None. Si necesitas reutilizar el resultado en cálculos posteriores como calcular_descuento(100) + 5, debes devolver el valor con return.',
+        statement:
+          'La función calcular_descuento(precio, porcentaje=10) imprime el precio con descuento en vez de retornarlo, provocando un TypeError al sumarle 5. Ejecuta el código, inspecciona el error y corrige la función.',
+        rules: [
+          'Mantén el parámetro por defecto porcentaje=10.',
+          'Reemplaza print(...) por return para devolver el float redondeado a 2 decimales.',
+          'Verifica que total = calcular_descuento(100) + 5 se ejecute sin errores y valga 95.0.',
+        ],
+        starterCode: `def calcular_descuento(precio, porcentaje=10):
+    final = precio * (1 - porcentaje / 100)
+    print(round(final, 2))
+
+
+total = calcular_descuento(100) + 5
+print(total)`,
+        tests: [
+          {
+            id: 'mod7-debug-t1',
+            name: 'Descuento con porcentaje por defecto (10%)',
+            description: 'calcular_descuento(100) debe devolver 90.0.',
+            actualExpr: 'calcular_descuento(100)',
+            expectedExpr: '90.0',
+          },
+          {
+            id: 'mod7-debug-t2',
+            name: 'Reutilización del valor retornado en una suma',
+            description: 'calcular_descuento(100) + 5 debe devolver 95.0 sin TypeError.',
+            actualExpr: 'calcular_descuento(100) + 5',
+            expectedExpr: '95.0',
+          },
+          {
+            id: 'mod7-debug-t3',
+            name: 'Descuento con porcentaje personalizado (25%)',
+            description: 'calcular_descuento(200, 25) debe devolver 150.0.',
+            actualExpr: 'calcular_descuento(200, 25)',
+            expectedExpr: '150.0',
+          },
+        ],
+      },
+      {
+        id: 'mod7-complete',
+        section: 'basic',
+        moduleId: 'mod-7',
+        code: '7.3',
+        title: 'Cuadrados de pares con list comprehension',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'List comprehension con transformación y filtro [expr for x in ... if cond]',
+        microExplanation:
+          'Una list comprehension condensa en una sola línea un ciclo for, un filtro if y la creación de la lista nueva: [n ** 2 for n in numeros if n % 2 == 0]. Es más legible y concisa que construir la lista con .append().',
+        statement:
+          'Completa el bloque TODO dentro de cuadrados_pares(numeros) usando una list comprehension que devuelva los cuadrados (n ** 2) únicamente de los números pares.',
+        rules: [
+          'Usa la sintaxis [expresion for n in numeros if condicion].',
+          'Un número es par cuando n % 2 == 0 (incluye 0 y pares negativos).',
+          'Si no hay números pares, la función debe devolver [].',
+        ],
+        starterCode: `def cuadrados_pares(numeros):
+    # TODO: Devuelve los cuadrados de los números pares usando una list comprehension
+    return []
+
+
+print(cuadrados_pares([1, 2, 3, 4, 5, 6]))`,
+        tests: [
+          {
+            id: 'mod7-complete-t1',
+            name: 'Secuencia mixta de pares e impares',
+            description: 'cuadrados_pares([1, 2, 3, 4, 5, 6]) debe devolver [4, 16, 36].',
+            actualExpr: 'cuadrados_pares([1, 2, 3, 4, 5, 6])',
+            expectedExpr: '[4, 16, 36]',
+          },
+          {
+            id: 'mod7-complete-t2',
+            name: 'Lista solo con impares',
+            description: 'cuadrados_pares([1, 3, 5, 7]) debe devolver [].',
+            actualExpr: 'cuadrados_pares([1, 3, 5, 7])',
+            expectedExpr: '[]',
+          },
+          {
+            id: 'mod7-complete-t3',
+            name: 'Pares negativos y cero',
+            description: 'cuadrados_pares([-4, 0, 3, 2]) debe devolver [16, 0, 4].',
+            actualExpr: 'cuadrados_pares([-4, 0, 3, 2])',
+            expectedExpr: '[16, 0, 4]',
+          },
+        ],
+      },
+      {
+        id: 'mod7-scratch-impuesto',
+        section: 'basic',
+        moduleId: 'mod-7',
+        code: '7.4',
+        title: 'Calculadora de impuesto con valor por defecto',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Parámetros por defecto en def y retorno redondeado',
+        microExplanation:
+          'Definir un parámetro por defecto como def aplicar_impuesto(monto, tasa=0.16): permite llamar a la función con uno o dos argumentos. Si no se pasa tasa, Python usa 0.16 automáticamente.',
+        statement:
+          'Escribe desde cero la función aplicar_impuesto(monto, tasa=0.16) que utilice el argumento por defecto tasa=0.16 y devuelva el monto final con impuesto redondeado a 2 decimales.',
+        rules: [
+          'Define la firma exacta: def aplicar_impuesto(monto, tasa=0.16):.',
+          'Calcula el monto final como monto * (1 + tasa).',
+          'Devuelve el resultado redondeado a 2 decimales usando round(..., 2).',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: aplicar_impuesto(monto, tasa=0.16)
+
+`,
+        tests: [
+          {
+            id: 'mod7-scratch-impuesto-t1',
+            name: 'Usa tasa por defecto de 16%',
+            description: 'aplicar_impuesto(100) debe devolver 116.0.',
+            actualExpr: 'aplicar_impuesto(100)',
+            expectedExpr: '116.0',
+          },
+          {
+            id: 'mod7-scratch-impuesto-t2',
+            name: 'Redondeo a 2 decimales con tasa por defecto',
+            description: 'aplicar_impuesto(49.99) debe devolver 57.99.',
+            actualExpr: 'aplicar_impuesto(49.99)',
+            expectedExpr: '57.99',
+          },
+          {
+            id: 'mod7-scratch-impuesto-t3',
+            name: 'Sobrescribe el parámetro por defecto',
+            description: 'aplicar_impuesto(250, 0.08) debe devolver 270.0.',
+            actualExpr: 'aplicar_impuesto(250, 0.08)',
+            expectedExpr: '270.0',
+          },
+        ],
+      },
+      {
+        id: 'mod7-scratch-correos',
+        section: 'basic',
+        moduleId: 'mod-7',
+        code: '7.5',
+        title: 'Limpieza de correos con list comprehension',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Transformación de strings y filtrado en una list comprehension',
+        microExplanation:
+          'En una list comprehension puedes encadenar métodos de string en la expresión de salida y filtrar al final con if: [c.strip().lower() for c in lista if "@" in c]. Solo los elementos que pasan el if se transforman e incluyen.',
+        statement:
+          'Escribe desde cero la función limpiar_correos(lista) usando una list comprehension que reciba una lista de strings, descarte los que no contengan "@" y devuelva los válidos sin espacios sobrantes y en minúsculas.',
+        rules: [
+          'Descarta cualquier string que no contenga el carácter "@".',
+          'Limpia espacios, tabulaciones y saltos de línea en los extremos con .strip() y convierte a minúsculas con .lower().',
+          'Resuélvelo mediante una list comprehension y devuelve la nueva lista.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: limpiar_correos(lista)
+
+`,
+        tests: [
+          {
+            id: 'mod7-scratch-correos-t1',
+            name: 'Filtra inválidos y normaliza correos válidos',
+            description: 'limpiar_correos(["  Ana@Mail.COM ", "invalido.com", "Luis@Py.IO\\n"]) debe devolver ["ana@mail.com", "luis@py.io"].',
+            actualExpr: 'limpiar_correos(["  Ana@Mail.COM ", "invalido.com", "Luis@Py.IO\\n"])',
+            expectedExpr: '["ana@mail.com", "luis@py.io"]',
+          },
+          {
+            id: 'mod7-scratch-correos-t2',
+            name: 'Ningún elemento contiene "@"',
+            description: 'limpiar_correos(["sin-arroba", "   ", "texto"]) debe devolver [].',
+            actualExpr: 'limpiar_correos(["sin-arroba", "   ", "texto"])',
+            expectedExpr: '[]',
+          },
+          {
+            id: 'mod7-scratch-correos-t3',
+            name: 'Correo con tabulaciones y mayúsculas',
+            description: 'limpiar_correos(["\\tVENTAS@EMPRESA.ORG  "]) debe devolver ["ventas@empresa.org"].',
+            actualExpr: 'limpiar_correos(["\\tVENTAS@EMPRESA.ORG  "])',
+            expectedExpr: '["ventas@empresa.org"]',
+          },
+        ],
+      },
+    ],
   },
 ];
 
