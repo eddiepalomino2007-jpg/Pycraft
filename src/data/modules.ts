@@ -1287,10 +1287,260 @@ print(numerar_nombres(["Ana", "Luis", "Sofía"]))`,
   {
     id: 'mod-6',
     number: 6,
-    title: 'Funciones, scope y modularidad',
-    summary: 'Diseño de funciones puras, parámetros por defecto y descomposición limpia.',
-    status: 'coming_soon',
-    exercises: [],
+    title: 'Diccionarios y conjuntos',
+    summary: 'Domina diccionarios (dict), acceso seguro con .get(), iteración con .items() y conjuntos (set) para deduplicar y comparar grupos.',
+    status: 'available',
+    exercises: [
+      {
+        id: 'mod6-predict',
+        section: 'basic',
+        moduleId: 'mod-6',
+        code: '6.1',
+        title: 'Acceso seguro con .get() y deduplicación con set()',
+        kind: 'predict',
+        kindLabel: 'Predice la salida',
+        difficulty: 'Inicial',
+        conceptTitle: 'Diccionarios con .get(clave, defecto) y conjuntos únicos (set)',
+        microExplanation:
+          'El método dict.get(clave, defecto) devuelve el valor asociado si la clave existe, o el valor por defecto sin lanzar KeyError si falta. Convertir una lista a set() elimina automáticamente los elementos repetidos.',
+        statement:
+          'Analiza mentalmente el código del editor y escribe abajo la salida exacta que imprimirá en consola (tres enteros separados por "|"). Luego pulsa «Evaluar Tests» para verificar tu predicción ejecutando Python real.',
+        rules: [
+          'stock.get("azucar", 0) devuelve 0 porque "azucar" no existe en stock.',
+          'stock.get("cafe", 0) devuelve el valor real de "cafe", ignorando el valor por defecto.',
+          'set(etiquetas) conserva únicamente los elementos distintos antes de medir con len().',
+        ],
+        starterCode: `stock = {"cafe": 12, "te": 5}
+azucar = stock.get("azucar", 0)
+cafe = stock.get("cafe", 0)
+etiquetas = ["vip", "nuevo", "vip", "online", "nuevo"]
+unicas = len(set(etiquetas))
+
+print(f"{azucar}|{cafe}|{unicas}")`,
+        expectedStdout: '0|12|3',
+        tests: [
+          {
+            id: 'mod6-predict-t1',
+            name: 'Salida exacta completa',
+            description: 'Tu predicción coincide exactamente con la salida estándar de Python.',
+            actualExpr: '__prediction__.strip()',
+            expectedExpr: '__actual_stdout__.strip()',
+          },
+          {
+            id: 'mod6-predict-t2',
+            name: 'Resultados de .get() en clave ausente y presente',
+            description: 'Las dos primeras secciones reflejan 0 y 12.',
+            actualExpr: '"|".join(__prediction__.strip().split("|")[:2])',
+            expectedExpr: '"|".join(__actual_stdout__.strip().split("|")[:2])',
+          },
+          {
+            id: 'mod6-predict-t3',
+            name: 'Cantidad de etiquetas únicas con set()',
+            description: 'La tercera sección refleja len(set(etiquetas)) -> 3.',
+            actualExpr: '__prediction__.strip().split("|")[-1] if "|" in __prediction__ else ""',
+            expectedExpr: '__actual_stdout__.strip().split("|")[-1]',
+          },
+        ],
+      },
+      {
+        id: 'mod6-debug',
+        section: 'basic',
+        moduleId: 'mod-6',
+        code: '6.2',
+        title: 'Contador de votos con KeyError',
+        kind: 'debug',
+        kindLabel: 'Caza el bug',
+        difficulty: 'Básico',
+        conceptTitle: 'Conteo seguro en diccionarios con .get(clave, 0) + 1',
+        microExplanation:
+          'Ejecutar conteo[voto] += 1 intenta leer primero conteo[voto], lo cual dispara KeyError si la clave aún no existe. Reemplazarlo por conteo[voto] = conteo.get(voto, 0) + 1 inicializa en 0 y suma 1 en una sola línea segura.',
+        statement:
+          'La función contar_votos(votos) debe devolver un diccionario con la cantidad de votos recibidos por cada candidato. Ejecuta el código, inspecciona el KeyError y corrígelo usando .get(voto, 0) + 1.',
+        rules: [
+          'Usa conteo.get(voto, 0) + 1 para acumular cada voto sin lanzar KeyError.',
+          'Devuelve el diccionario conteo con las frecuencias exactas.',
+          'Si la lista votos está vacía, devuelve {}.',
+        ],
+        starterCode: `def contar_votos(votos):
+    conteo = {}
+    for voto in votos:
+        conteo[voto] += 1
+    return conteo
+
+
+print(contar_votos(["Ana", "Luis", "Ana"]))`,
+        tests: [
+          {
+            id: 'mod6-debug-t1',
+            name: 'Conteo básico con repetidos',
+            description: 'contar_votos(["Ana", "Luis", "Ana"]) debe devolver {"Ana": 2, "Luis": 1}.',
+            actualExpr: 'contar_votos(["Ana", "Luis", "Ana"])',
+            expectedExpr: '{"Ana": 2, "Luis": 1}',
+          },
+          {
+            id: 'mod6-debug-t2',
+            name: 'Varios candidatos con distintas frecuencias',
+            description: 'contar_votos(["A", "B", "A", "C", "A"]) debe devolver {"A": 3, "B": 1, "C": 1}.',
+            actualExpr: 'contar_votos(["A", "B", "A", "C", "A"])',
+            expectedExpr: '{"A": 3, "B": 1, "C": 1}',
+          },
+          {
+            id: 'mod6-debug-t3',
+            name: 'Lista de votos vacía',
+            description: 'contar_votos([]) debe devolver {}.',
+            actualExpr: 'contar_votos([])',
+            expectedExpr: '{}',
+          },
+        ],
+      },
+      {
+        id: 'mod6-complete',
+        section: 'basic',
+        moduleId: 'mod-6',
+        code: '6.3',
+        title: 'Filtrar catálogo por precio con .items()',
+        kind: 'complete',
+        kindLabel: 'Completa la lógica',
+        difficulty: 'Básico',
+        conceptTitle: 'Iteración de pares clave-valor con dict.items()',
+        microExplanation:
+          'El método .items() permite recorrer un diccionario desempaquetando directamente cada clave y su valor: for producto, precio in catalogo.items():. Así evitas búsquedas repetidas por clave dentro del ciclo.',
+        statement:
+          'Completa los bloques TODO dentro de productos_premium(catalogo) recorriendo el diccionario {producto: precio} con .items() para devolver una lista con los nombres de los productos cuyo precio sea estrictamente mayor a 20.',
+        rules: [
+          'Itera sobre catalogo.items() para obtener producto y precio.',
+          'Incluye únicamente productos con precio > 20 (si cuesta exactamente 20, no se incluye).',
+          'Devuelve una lista con los nombres de los productos en el orden del diccionario.',
+        ],
+        starterCode: `def productos_premium(catalogo):
+    premium = []
+
+    # TODO 1: Recorre catalogo con .items() desempaquetando producto y precio
+    # TODO 2: Agrega producto a premium solo si precio > 20
+
+    return premium
+
+
+print(productos_premium({"Mouse": 18, "Teclado": 45, "Monitor": 210}))`,
+        tests: [
+          {
+            id: 'mod6-complete-t1',
+            name: 'Catálogo mixto con productos mayores a 20',
+            description: 'productos_premium({"Mouse": 18, "Teclado": 45, "Monitor": 210}) debe devolver ["Teclado", "Monitor"].',
+            actualExpr: 'productos_premium({"Mouse": 18, "Teclado": 45, "Monitor": 210})',
+            expectedExpr: '["Teclado", "Monitor"]',
+          },
+          {
+            id: 'mod6-complete-t2',
+            name: 'Límite estricto en precio igual a 20',
+            description: 'productos_premium({"Cable": 20, "Funda": 15, "Dock": 20.5}) debe devolver ["Dock"].',
+            actualExpr: 'productos_premium({"Cable": 20, "Funda": 15, "Dock": 20.5})',
+            expectedExpr: '["Dock"]',
+          },
+          {
+            id: 'mod6-complete-t3',
+            name: 'Ningún producto supera 20',
+            description: 'productos_premium({"Lápiz": 5, "Cuaderno": 12}) debe devolver [].',
+            actualExpr: 'productos_premium({"Lápiz": 5, "Cuaderno": 12})',
+            expectedExpr: '[]',
+          },
+        ],
+      },
+      {
+        id: 'mod6-scratch-frecuencias',
+        section: 'basic',
+        moduleId: 'mod-6',
+        code: '6.4',
+        title: 'Contador de frecuencias normalizado',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Básico',
+        conceptTitle: 'Normalización de claves y acumulación en diccionarios',
+        microExplanation:
+          'En un diccionario de Python, "Python" y "python" son claves distintas porque se distinguen mayúsculas y minúsculas. Normalizar cada palabra con .lower() antes de contar con .get(clave, 0) + 1 agrupa todas las variantes bajo una misma clave.',
+        statement:
+          'Escribe desde cero la función contar_frecuencias(palabras) que reciba una lista de strings, normalice cada palabra a minúsculas y devuelva un diccionario con el conteo de cada una.',
+        rules: [
+          'Convierte cada palabra a minúsculas con .lower() antes de acumularla.',
+          'Devuelve un diccionario {palabra_en_minusculas: cantidad}.',
+          'Si la lista está vacía, devuelve {}.',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: contar_frecuencias(palabras)
+
+`,
+        tests: [
+          {
+            id: 'mod6-scratch-frecuencias-t1',
+            name: 'Agrupa variantes con distintas mayúsculas',
+            description: 'contar_frecuencias(["Python", "python", "PYTHON", "datos"]) debe devolver {"python": 3, "datos": 1}.',
+            actualExpr: 'contar_frecuencias(["Python", "python", "PYTHON", "datos"])',
+            expectedExpr: '{"python": 3, "datos": 1}',
+          },
+          {
+            id: 'mod6-scratch-frecuencias-t2',
+            name: 'Múltiples palabras repetidas',
+            description: 'contar_frecuencias(["Sol", "Luna", "sol", "Mar", "LUNA"]) debe devolver {"sol": 2, "luna": 2, "mar": 1}.',
+            actualExpr: 'contar_frecuencias(["Sol", "Luna", "sol", "Mar", "LUNA"])',
+            expectedExpr: '{"sol": 2, "luna": 2, "mar": 1}',
+          },
+          {
+            id: 'mod6-scratch-frecuencias-t3',
+            name: 'Lista vacía',
+            description: 'contar_frecuencias([]) debe devolver {}.',
+            actualExpr: 'contar_frecuencias([])',
+            expectedExpr: '{}',
+          },
+        ],
+      },
+      {
+        id: 'mod6-scratch-comunes',
+        section: 'basic',
+        moduleId: 'mod-6',
+        code: '6.5',
+        title: 'Clientes en común con conjuntos (set)',
+        kind: 'scratch',
+        kindLabel: 'Reto desde cero',
+        difficulty: 'Intermedio',
+        conceptTitle: 'Intersección de conjuntos (&) y ordenamiento con sorted()',
+        microExplanation:
+          'La intersección de dos conjuntos set(lista_a) & set(lista_b) obtiene en una sola operación los elementos presentes en ambos grupos sin duplicados. Como los sets no mantienen orden, envolver el resultado en sorted(...) devuelve una lista ordenada alfabéticamente.',
+        statement:
+          'Escribe desde cero la función clientes_en_comun(lista_a, lista_b) que use conjuntos (set) para devolver una lista ordenada alfabéticamente con los clientes que aparecen en ambas listas, sin duplicados.',
+        rules: [
+          'Convierte ambas listas a set y calcula su intersección (& o .intersection()).',
+          'Devuelve el resultado como una lista ordenada alfabéticamente con sorted(...).',
+          'Si no hay clientes en común, devuelve [].',
+        ],
+        starterCode: `# Escribe tu solución desde cero aquí.
+# Define la función: clientes_en_comun(lista_a, lista_b)
+
+`,
+        tests: [
+          {
+            id: 'mod6-scratch-comunes-t1',
+            name: 'Elimina duplicados y ordena alfabéticamente',
+            description: 'clientes_en_comun(["Luis", "Ana", "Sofía", "Ana"], ["Sofía", "Carlos", "Ana", "Sofía"]) debe devolver ["Ana", "Sofía"].',
+            actualExpr: 'clientes_en_comun(["Luis", "Ana", "Sofía", "Ana"], ["Sofía", "Carlos", "Ana", "Sofía"])',
+            expectedExpr: '["Ana", "Sofía"]',
+          },
+          {
+            id: 'mod6-scratch-comunes-t2',
+            name: 'Grupos sin coincidencias',
+            description: 'clientes_en_comun(["Pedro", "Marta"], ["Lucía", "Diego"]) debe devolver [].',
+            actualExpr: 'clientes_en_comun(["Pedro", "Marta"], ["Lucía", "Diego"])',
+            expectedExpr: '[]',
+          },
+          {
+            id: 'mod6-scratch-comunes-t3',
+            name: 'Todos los clientes coinciden en distinto orden',
+            description: 'clientes_en_comun(["Zoe", "Beto", "Alba"], ["Alba", "Zoe", "Beto"]) debe devolver ["Alba", "Beto", "Zoe"].',
+            actualExpr: 'clientes_en_comun(["Zoe", "Beto", "Alba"], ["Alba", "Zoe", "Beto"])',
+            expectedExpr: '["Alba", "Beto", "Zoe"]',
+          },
+        ],
+      },
+    ],
   },
   {
     id: 'mod-7',
