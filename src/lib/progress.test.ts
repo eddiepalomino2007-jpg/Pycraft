@@ -107,12 +107,12 @@ test('curriculum data structure satisfies all module and business case requireme
   assert.equal(MODULES[6].exercises[3].tests.length, 3);
   assert.equal(MODULES[6].exercises[4].tests.length, 3);
 
-  assert.equal(BUSINESS_CASES.length, 2);
+  assert.equal(BUSINESS_CASES.length, 5);
   for (const bc of BUSINESS_CASES) {
     assert.equal(bc.tests.length, 4);
     assert.ok(bc.tests.some((t) => t.hidden === true));
     assert.ok(bc.architectureHints && bc.architectureHints.length >= 3);
   }
 
-  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 36);
+  assert.equal(ALL_MODULE_EXERCISES.length + BUSINESS_CASES.length, 39);
 });
