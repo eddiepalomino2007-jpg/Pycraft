@@ -1,0 +1,8 @@
+{
+  "name": "PyCraft",
+  "description": "Plataforma minimalista de aprendizaje práctico de Python con motor Pyodide real en el navegador, tests automáticos, casos de negocio y tutor conceptual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
